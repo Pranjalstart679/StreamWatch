@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "streamwatch"
+version = "0.1.0"
+description = "Event-Gated Multimodal Video Investigator and Episodic Video Memory"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.2.0",
+    "pyyaml>=6.0.1",
+    "numpy>=1.26.0",
+    "opencv-python-headless>=4.9.0",
+]
+
+[project.optional-dependencies]
+colab-gpu = [
+    "ultralytics>=8.2.0",
+    "onnx>=1.16.0",
+    "onnxruntime-gpu>=1.18.0",
+]
+agent = [
+    "langgraph>=0.2.0",
+    "langchain-core>=0.3.0",
+    "google-genai>=1.0.0",
+    "httpx>=0.27.0",
+]
+memory = [
+    "qdrant-client>=1.9.0",
+    "sentence-transformers>=3.0.0",
+]
+backend = [
+    "fastapi>=0.111.0",
+    "uvicorn[standard]>=0.30.0",
+    "websockets>=12.0",
+]
+dev = [
+    "pytest>=8.2.0",
+    "pytest-asyncio>=0.23.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["edge", "agent", "memory", "backend", "eval"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+asyncio_mode = "auto"
+testpaths = ["tests"]

@@ -1,0 +1,39 @@
+frame_reference_size: [1280, 720]
+cooldown_seconds: 30.0
+
+zones:
+  zone_a_vault:
+    polygon: [[800, 120], [1220, 120], [1220, 650], [800, 650]]
+    restricted: true
+    allowed_classes: []
+    loiter_dwell_sec: 3.0
+  zone_b_lobby:
+    polygon: [[60, 150], [760, 150], [760, 680], [60, 680]]
+    restricted: false
+    allowed_classes: ["person"]
+    loiter_dwell_sec: 15.0
+  zone_c_loading_bay:
+    polygon: [[100, 50], [750, 50], [750, 300], [100, 300]]
+    restricted: true
+    allowed_classes: []
+    loiter_dwell_sec: 8.0
+
+triggers:
+  unattended_object:
+    target_classes: ["backpack", "suitcase", "handbag"]
+    owner_classes: ["person"]
+    stationary_dwell_sec: 5.0
+    max_motion_px: 15.0
+    owner_radius_px: 180.0
+  fall_anomaly:
+    target_classes: ["person"]
+    previous_max_aspect_ratio: 0.85
+    min_aspect_ratio_width_over_height: 1.25
+    transition_window_sec: 1.5
+    post_fall_max_speed_px_s: 25.0
+    post_fall_confirm_sec: 1.0
+  near_miss_proximity:
+    class_pairs: [["person", "car"], ["person", "truck"], ["person", "bus"], ["car", "car"]]
+    max_ttc_sec: 1.8
+    min_closing_speed_px_s: 60.0
+    distance_threshold_px: 220.0

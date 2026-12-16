@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+data/
+models/*.pt
+models/*.onnx
+.env
+frontend/node_modules/
+frontend/.next/
+*.egg-info/
+dist/
+build/
+PROJECT_PLAN.md
+STARTER_PROMPT.md

@@ -1,0 +1,59 @@
+{
+  "site_name": "StreamWatch Facility Alpha",
+  "timezone": "UTC",
+  "zones": {
+    "zone_a_vault": {
+      "description": "High-security server and vault corridor",
+      "access_level": "restricted",
+      "authorized_windows": [
+        {
+          "name": "Nightly Security Patrol",
+          "days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+          "start_hour": 2,
+          "end_hour": 3,
+          "allowed_roles": ["security_patrol"],
+          "max_dwell_sec": 300
+        }
+      ],
+      "unattended_items_allowed": false
+    },
+    "zone_b_lobby": {
+      "description": "Main public reception and waiting lobby",
+      "access_level": "public",
+      "authorized_windows": [
+        {
+          "name": "Business Hours",
+          "days": ["Mon", "Tue", "Wed", "Thu", "Fri"],
+          "start_hour": 7,
+          "end_hour": 20,
+          "allowed_roles": ["visitor", "staff"],
+          "max_dwell_sec": 1800
+        },
+        {
+          "name": "Evening Cleaning Crew",
+          "days": ["Mon", "Tue", "Wed", "Thu", "Fri"],
+          "start_hour": 20,
+          "end_hour": 23,
+          "allowed_roles": ["cleaning_crew"],
+          "max_dwell_sec": 3600
+        }
+      ],
+      "unattended_items_allowed": false
+    },
+    "zone_c_loading_bay": {
+      "description": "Rear freight and delivery bay",
+      "access_level": "restricted",
+      "authorized_windows": [
+        {
+          "name": "Morning Delivery Window",
+          "days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+          "start_hour": 6,
+          "end_hour": 11,
+          "allowed_roles": ["delivery_driver", "warehouse_staff"],
+          "max_dwell_sec": 1200
+        }
+      ],
+      "unattended_items_allowed": false
+    }
+  }
+}
