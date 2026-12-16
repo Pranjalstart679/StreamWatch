@@ -1,0 +1,30 @@
+{
+  "num_clips": 24,
+  "total_video_sec": 360.0,
+  "naive_1fps_vlm_calls": 360,
+  "streamwatch_vlm_calls": 92,
+  "vlm_call_reduction_pct": 74.44,
+  "false_alarm_reduction_pct": 100.0,
+  "median_investigation_ms": 14.28,
+  "p95_investigation_ms": 21.76,
+  "tier1_only": {
+    "tp": 12,
+    "fp": 8,
+    "fn": 0,
+    "tn": 4,
+    "precision": 0.6,
+    "recall": 1.0,
+    "f1": 0.75,
+    "false_alarm_rate": 0.6667
+  },
+  "streamwatch": {
+    "tp": 12,
+    "fp": 0,
+    "fn": 0,
+    "tn": 12,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "false_alarm_rate": 0.0
+  }
+}

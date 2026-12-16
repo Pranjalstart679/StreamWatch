@@ -1,0 +1,9 @@
+{
+  "num_episodes": 20,
+  "num_queries": 25,
+  "recall_at_1": 1.0,
+  "recall_at_3": 1.0,
+  "recall_at_5": 1.0,
+  "grounded_citation_accuracy": 1.0,
+  "visual_reinspection_accuracy": 1.0
+}
